@@ -29,7 +29,6 @@ function setPhoneButtonLoading(loading) {
     link.classList.add("phone-number-loading");
     link.href = "javascript:void(0)";
     link.style.pointerEvents = "none";
-    textEl.textContent = "Loading...";
   } else {
     link.classList.remove("phone-number-loading");
     link.style.pointerEvents = "";
@@ -321,6 +320,11 @@ loadImages();
 
 // Initial chat sequence: msg1 -> msg2 -> msg3 -> msg4 -> age buttons
 function runInitialSequence() {
+  // If this page is using the multi-step layout (no chat blocks),
+  // skip legacy chat bootstrapping to avoid forced auto-scroll.
+  if (!document.getElementById("msg1")) {
+    return;
+  }
   $("#initTyping").remove();
   $("#msg1").removeClass("hidden").after(typingEffect());
   setTimeout(function () {

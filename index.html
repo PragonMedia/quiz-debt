@@ -249,80 +249,146 @@
     </script>
 
     <link rel="stylesheet" href="./css/app.css" />
-
+    <script src="https://cdn.tailwindcss.com"></script>
     <style>
-      .button-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
-      }
-
-      @media (max-width: 450px) {
-        .button-grid {
-          grid-template-columns: repeat(1, minmax(0, 1fr));
-          gap: 10px;
-        }
-      }
-
-      /* Mobile responsive logo and title layout */
-      .logo-title-container {
+      body {
+        min-height: 100vh;
         display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-direction: row;
+        flex-direction: column;
+        background: #f3f1eb;
+        color: #222;
+      }
+
+      .btn-primary-alt {
+        background: #083f67;
+        border: 0;
+        color: #fff;
+        font-weight: 700;
+        font-size: 1.25rem;
+        padding: 1.15rem 1rem;
+        border-radius: 8px;
+        width: 100%;
+      }
+
+      .ux-stage {
+        opacity: 0;
+        transform: translateY(8px);
+        display: none;
+        transition:
+          opacity 0.25s ease,
+          transform 0.25s ease;
+      }
+
+      .ux-stage.is-visible {
+        display: block;
+        opacity: 1;
+        transform: none;
+      }
+
+      .progress {
+        height: 10px;
+        background: #e5e7eb;
+        border-radius: 6px;
+        overflow: hidden;
+      }
+
+      .progress-bar {
+        background: #083f67;
+        transition: width 0.6s ease;
+        height: 100%;
+      }
+
+      .form-container {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 20px 1rem;
+      }
+
+      .question-title {
+        text-align: center;
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+        color: #374151;
+      }
+
+      .button-grid {
+        display: grid;
+        gap: 0.9rem;
+        grid-template-columns: 1fr;
+        max-width: 560px;
+        margin: 0 auto;
+      }
+
+      .qualified-section {
+        text-align: center;
+        max-width: 720px;
+        margin: 1.5rem auto;
+        background: #fff;
+        border: 1px solid #d9dde2;
+        border-radius: 14px;
+        box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
+        padding: 1.1rem 1.2rem 0.8rem;
+      }
+
+      .qualified-title {
+        color: #2c7a3b;
+        font-weight: 800;
+      }
+
+      .cta-dial {
+        background: #083f67;
+        color: #fff;
+        display: inline-block;
+        font-weight: 700;
+        font-size: 2.35rem;
+        width: min(520px, 100%);
+        border-radius: 10px;
+        text-decoration: none;
+        padding: 1rem 1rem;
+        line-height: 1.2;
+      }
+
+      .last-chance-text {
+        font-size: 1rem;
+        font-weight: 700;
+        color: #4b5563;
+        margin-top: 0.8rem;
+      }
+
+      .footer {
+        margin-top: auto;
       }
 
       @media (max-width: 768px) {
-        .logo-title-container {
-          flex-direction: column;
+        .question-title {
+          font-size: 1.3rem;
         }
-
-        .logo-title-container .flex {
-          flex-direction: column !important;
+        .btn-primary-alt {
+          font-size: 1.05rem;
         }
-
-        .logo-title-container .title-text {
-          margin-left: 0 !important;
-          margin-top: 6px !important;
-          padding-top: 0 !important;
-          padding-bottom: 0 !important;
+        .cta-dial {
+          font-size: 1.55rem;
         }
       }
 
-      /* Spinner animation for clickwall */
-      @keyframes spin {
-        0% {
-          transform: rotate(0deg);
-        }
-        100% {
-          transform: rotate(360deg);
-        }
+      #disqualify-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        background: rgba(0, 0, 0, 0.6);
       }
-
-      /* Prevent scrollbars on claim-now-container */
-      #claim-now-container {
-        overflow: hidden !important;
-        overflow-x: hidden !important;
-        overflow-y: hidden !important;
-      }
-
-      #claim-now-iframe {
-        overflow: hidden !important;
-        overflow-x: hidden !important;
-        overflow-y: hidden !important;
-      }
-
-      /* Prevent scrollbars on msg19 (claim now button container) */
-      #msg19 {
-        overflow: hidden !important;
-        overflow-x: hidden !important;
-        overflow-y: hidden !important;
-      }
-
-      /* Prevent scrollbars on msg19-contact (contact page button container) */
-      #msg19-contact {
-        overflow: hidden !important;
-        overflow-x: hidden !important;
-        overflow-y: hidden !important;
+      #disqualify-modal .modal-card {
+        background: #fff;
+        border-radius: 12px;
+        padding: 40px 32px;
+        max-width: 360px;
+        width: 90%;
+        text-align: center;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
       }
     </style>
   </head>
@@ -338,489 +404,188 @@
       ></iframe
     ></noscript>
     <!-- End Google Tag Manager (noscript) -->
-    <main class="min-h-screen">
-      <div>
-        <div class="max-w-4xl mx-auto text-center" style="padding: 10px">
-          <div class="mb-4">
-            <!-- <img
-              src="./images/logo.png"
-              alt="Company Logo"
-              class="mx-auto h-16 w-auto"
-              style="height: 110px"
-            /> -->
+    <div class="bg-white">
+      <div class="relative page-wrapper bg-[#F3F1EB]">
+        <header class="absolute w-full z-20 top-0 start-0">
+          <nav class="max-w-7xl mx-auto px-4">
             <div
-              class="logo-title-container"
-              style="margin-top: 20px; margin-bottom: 20px"
+              class="flex flex-wrap items-center justify-center px-4 py-5 md:px-7 md:py-6 bg-white rounded-br-2xl rounded-bl-2xl shadow-lg lg:shadow-none"
             >
-              <div class="flex items-center justify-center">
-                <div
-                  class="w-12 h-12 bg-gray-300 rounded-lg flex items-center justify-center"
-                >
-                  <img
-                    src="./images/new-logo.png"
-                    alt=""
-                    class=""
-                    style="width: 64px; height: 64px"
-                  />
-                </div>
+              <a class="flex items-center space-x-3 rtl:space-x-reverse">
+                <img
+                  src="./images/new-logo.png"
+                  class="h-10 w-auto"
+                  alt="Logo"
+                />
                 <span
-                  class="text-black font-bold text-xl title-text"
-                  style="
-                    margin-left: 12px;
-                    padding-top: 24px;
-                    padding-bottom: 24px;
-                  "
-                  id="domain-name"
+                  id="company-name"
+                  class="text-sm md:text-xl lg:text-2xl font-bold"
                 ></span>
-              </div>
+              </a>
             </div>
-          </div>
-          <div style="margin-bottom: 10px">
-            <h2
-              class="font-bold text-xl sm:text-3xl mt-1"
-              style="color: rgb(75 85 99)"
-            >
-              Attention: 2026 Debt Relief Program Is Eliminating Credit Card
-              Debt For Americans!
-            </h2>
-          </div>
-          <div class="w-full md:col-span-1 text-center block">
-            <div class="text-sm flex items-center justify-center">
-              <span class="relative flex h-4 w-4 inline-flex mr-2">
-                <span
-                  class="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 bg-green-500"
-                ></span>
-                <span
-                  class="relative inline-flex rounded-full h-4 w-4 bg-green-500"
-                ></span>
-              </span>
-              Emily is Online.
-            </div>
-          </div>
-        </div>
+          </nav>
+        </header>
       </div>
+      <div
+        class="bg-[#F3F1EB] bg-center bg-cover bg-no-repeat md:pb-16 md:pt-40 pt-32 relative"
+      >
+        <div class="max-w-7xl mx-auto px-4"></div>
+      </div>
+    </div>
 
-      <div class="max-w-md mx-auto bg-white">
-        <div class="p-4">
-          <div class="space-y-4">
-            <div class="chat-container pb-2">
-              <!-- Agent message -->
-              <div id="agentBlock1" class="flex items-end w-5/6">
-                <div class="flex-shrink-0">
-                  <img
-                    class="w-8 h-8 rounded-full"
-                    src="images/agent.jpg"
-                    alt="Sender Avatar"
-                  />
-                </div>
-                <div class="ml-3 agent-chat">
-                  <div
-                    id="initTyping"
-                    class="bg-gray-200 p-3 rounded-lg shadow-xs mt-2 inline-block"
-                  >
-                    <div class="typing-animation">
-                      <div class="typing-dot"></div>
-                      <div class="typing-dot"></div>
-                      <div class="typing-dot"></div>
+    <main class="bg-[#F3F1EB] py-10 lg:pb-20">
+      <div class="max-w-7xl mx-auto px-4 relative -mt-16 md:-mt-44">
+        <div class="bg-white p-5 sm:p-8 lg:px-20 lg:py-14 rounded-2xl">
+          <div
+            class="flex flex-col md:flex-row debt-consolidation-rankings gap-10 items-start w-full"
+          >
+            <div class="flex flex-col w-full">
+              <div class="multiFormQuiz">
+                <h1
+                  id="form-title"
+                  class="text-center text-2xl md:text-4xl font-bold mb-3 md:mb-6 md:text-5xl"
+                  style="color: #083f67; line-height: 1.2"
+                >
+                  Attention: 2026 Debt Relief Program Is Eliminating Credit Card
+                  Debt For Americans!
+                </h1>
+
+                <section class="container mx-auto" style="max-width: 800px">
+                  <div class="d-flex align-items-center gap-3 mb-2">
+                    <div id="progressLabel" class="fw-semibold">
+                      0% Complete
                     </div>
                   </div>
-                  <div
-                    id="msg1"
-                    class="bg-gray-200 p-3 rounded-lg shadow-xs mt-2 w-fit hidden"
-                  >
-                    <p class="text-md text-gray-800">Hi, I'm Emily! 👋</p>
-                  </div>
-                  <div
-                    id="msg2"
-                    class="bg-gray-200 p-3 rounded-lg shadow-xs mt-2 w-fit hidden"
-                  >
-                    <p class="text-md text-gray-800">
-                      I'm Here to help qualify you for the 2026 Debt Relief
-                      Program!
-                    </p>
-                  </div>
-                  <div
-                    id="msg3"
-                    class="bg-gray-200 p-3 rounded-lg shadow-xs mt-2 w-fit hidden"
-                  >
-                    <p class="text-md text-gray-800">
-                      I just need to ask you three quick questions.
-                    </p>
-                  </div>
-                  <div
-                    id="msg4"
-                    class="bg-gray-200 p-3 rounded-lg shadow-xs mt-2 w-fit hidden"
-                  >
-                    <p class="text-md text-gray-800">
-                      How much total Credit Card and Personal Loan debt do you
-                      have?
-                    </p>
-                  </div>
-                  <div
-                    id="msg_age_buttons"
-                    class="bg-gray-200 p-3 rounded-lg shadow-xs mt-2 w-fit hidden"
-                  >
-                    <div class="grid" style="gap: 10px">
-                      <button
-                        class="chat-button text-white font-bold bg-blue-500 rounded-full py-3 px-12"
-                        type="button"
-                        data-form-step="2"
-                        data-form-value="below 65"
-                      >
-                        Under $10,000
-                      </button>
-                      <button
-                        class="chat-button text-white font-bold bg-blue-500 rounded-full py-3 px-12"
-                        type="button"
-                        data-form-step="2"
-                        data-form-value="65 - 70"
-                      >
-                        $10,000 - $15,000
-                      </button>
-                      <button
-                        class="chat-button text-white font-bold bg-blue-500 rounded-full py-3 px-12"
-                        type="button"
-                        data-form-step="2"
-                        data-form-value="71 - 75"
-                      >
-                        $15,000 - $20,000
-                      </button>
-                      <button
-                        class="chat-button text-white font-bold bg-blue-500 rounded-full py-3 px-12"
-                        type="button"
-                        data-form-step="2"
-                        data-form-value="76 and older"
-                      >
-                        Over $20,000
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <!-- User message -->
-              <div
-                id="userBlock_q2"
-                class="flex items-start justify-end hidden"
-              >
-                <div class="mr-3 receiver-chat">
-                  <div
-                    class="bg-blue-500 text-white p-3 rounded-lg shadow-xs mt-2 inline-block"
-                  >
-                    <p id="msg_under_q2" class="text-md hidden">
-                      Under $10,000
-                    </p>
-                    <p id="msg_over_q2" class="text-md hidden">
-                      $10,000 - $15,000
-                    </p>
-                    <p id="msg_over71_q2" class="text-md hidden">
-                      $15,000 - $20,000
-                    </p>
-                    <p id="msg_76older_q2" class="text-md hidden">
-                      Over $20,000
-                    </p>
-                  </div>
-                </div>
-                <div class="flex-shrink-0">
-                  <img
-                    class="w-8 h-8 rounded-full lazyloading"
-                    data-src="images/profile.png"
-                    alt="Receiver Avatar"
-                  />
-                </div>
-              </div>
-
-              <!-- Agent message -->
-              <div id="agentBlock_q3" class="flex items-end w-5/6 hidden pt-4">
-                <div class="flex-shrink-0">
-                  <img
-                    class="w-8 h-8 rounded-full lazyloading"
-                    data-src="images/agent.jpg"
-                    alt="Sender Avatar"
-                  />
-                </div>
-                <div class="ml-3 agent-chat">
-                  <div
-                    id="msg_q3_1"
-                    class="bg-gray-200 p-3 rounded-lg shadow-xs mt-2 w-fit hidden"
-                  >
-                    <p class="text-md text-gray-800">
-                      Are you currently enrolled in a debt relief program?
-                    </p>
-                  </div>
-
-                  <div
-                    id="msg_q3_2"
-                    class="bg-gray-200 p-3 rounded-lg shadow-xs mt-2 w-fit hidden"
-                  >
+                  <div class="progress">
                     <div
-                      class="grid"
-                      style="
-                        grid-template-columns: repeat(1, minmax(0, 1fr));
-                        gap: 10px;
-                      "
-                    >
-                      <button
-                        class="chat-button text-white font-bold bg-blue-500 rounded-full py-3 px-12"
-                        type="button"
-                        data-form-step="3"
-                        data-form-value="No"
-                      >
-                        No
-                      </button>
-                      <button
-                        class="chat-button text-white font-bold bg-blue-500 rounded-full py-3 px-12"
-                        type="button"
-                        data-form-step="3"
-                        data-form-value="Yes"
-                      >
-                        Yes
-                      </button>
-                    </div>
+                      id="bar"
+                      class="progress-bar"
+                      role="progressbar"
+                      aria-valuemin="0"
+                      aria-valuemax="100"
+                      style="width: 0%"
+                    ></div>
                   </div>
-                </div>
-              </div>
-              <!-- User message -->
-              <div
-                id="userBlock_q3"
-                class="flex items-start justify-end hidden"
-              >
-                <div class="mr-3 receiver-chat">
-                  <div
-                    class="bg-blue-500 text-white p-3 rounded-lg shadow-xs mt-2 inline-block"
-                  >
-                    <p id="msg_yes_q3" class="text-md hidden">Yes</p>
-                    <p id="msg_no_q3" class="text-md hidden">No</p>
-                  </div>
-                </div>
-                <div class="flex-shrink-0">
-                  <img
-                    class="w-8 h-8 rounded-full lazyloading"
-                    data-src="images/profile.png"
-                    alt="Receiver Avatar"
-                  />
-                </div>
-              </div>
+                </section>
 
-              <!-- Agent message -->
-              <div
-                id="agentBlock_insurance"
-                class="flex items-end w-5/6 hidden pt-4"
-              >
-                <div class="flex-shrink-0">
-                  <img
-                    class="w-8 h-8 rounded-full lazyloading"
-                    data-src="images/agent.jpg"
-                    alt="Sender Avatar"
-                  />
-                </div>
-                <div class="ml-3 agent-chat">
-                  <div
-                    id="msg_insurance_1"
-                    class="bg-gray-200 p-3 rounded-lg shadow-xs mt-2 w-fit hidden"
+                <main class="container py-4">
+                  <section
+                    id="stage-debt"
+                    class="ux-stage is-visible"
+                    role="region"
                   >
-                    <p class="text-md text-gray-800">
-                      Are you currently Employed?
-                    </p>
-                  </div>
-
-                  <div
-                    id="msg_insurance_2"
-                    class="bg-gray-200 p-3 rounded-lg shadow-xs mt-2 w-fit hidden"
-                  >
-                    <div
-                      class="grid"
-                      style="
-                        grid-template-columns: repeat(1, minmax(0, 1fr));
-                        gap: 10px;
-                      "
-                    >
-                      <button
-                        class="chat-button text-white font-bold bg-blue-500 rounded-full py-3 px-12"
-                        type="button"
-                        data-form-step="4"
-                        data-form-value="Yes"
-                      >
-                        Yes
-                      </button>
-                      <button
-                        class="chat-button text-white font-bold bg-blue-500 rounded-full py-3 px-12"
-                        type="button"
-                        data-form-step="4"
-                        data-form-value="No"
-                      >
-                        No
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <!-- User message -->
-              <div
-                id="userBlock_insurance"
-                class="flex items-start justify-end hidden"
-              >
-                <div class="mr-3 receiver-chat">
-                  <div
-                    class="bg-blue-500 text-white p-3 rounded-lg shadow-xs mt-2 inline-block"
-                  >
-                    <p id="msg_yes_insurance" class="text-md hidden">Yes</p>
-                    <p id="msg_no_insurance" class="text-md hidden">No</p>
-                  </div>
-                </div>
-                <div class="flex-shrink-0">
-                  <img
-                    class="w-8 h-8 rounded-full lazyloading"
-                    data-src="images/profile.png"
-                    alt="Receiver Avatar"
-                  />
-                </div>
-              </div>
-
-              <!-- Agent message -->
-              <div id="agentBlock4" class="flex items-end w-5/6 hidden pt-4">
-                <div class="flex-shrink-0">
-                  <img
-                    class="w-8 h-8 rounded-full lazyloading"
-                    data-src="images/agent.jpg"
-                    alt="Sender Avatar"
-                  />
-                </div>
-                <div class="ml-3 agent-chat">
-                  <div
-                    id="msg13"
-                    class="bg-gray-200 p-3 rounded-lg shadow-xs mt-2 w-fit hidden"
-                  >
-                    <p class="text-md text-gray-800">🎉 Congratulations! 🎁</p>
-                  </div>
-
-                  <div
-                    id="msg14"
-                    class="bg-gray-200 p-3 rounded-lg shadow-xs mt-2 w-fit hidden"
-                  >
-                    <p class="text-md text-gray-800">
-                      You qualified for the 2026 Debt Relief Program!
-                    </p>
-                  </div>
-                  <div
-                    id="msg15"
-                    class="bg-gray-200 p-3 rounded-lg shadow-xs mt-2 w-fit hidden"
-                  >
-                    <p class="text-md text-gray-800">
-                      Tap the number below to call now to sign up for the 2026
-                      Debt Relief Program! It only takes 2 minutes. Make sure to
-                      mention to the agent that you're calling about the 2026
-                      Debt Relief Program.
-                    </p>
-                  </div>
-                  <div
-                    id="msg15_no"
-                    class="bg-gray-200 p-3 rounded-lg shadow-xs mt-2 w-fit hidden"
-                  >
-                    <p class="text-md text-gray-800">
-                      Tap the button below to get your Health Allowance Card! It
-                      only takes 2 minutes.
-                    </p>
-                  </div>
-
-                  <div
-                    id="msg17"
-                    class="bg-gray-200 p-3 rounded-lg shadow-xs mt-2 hidden"
-                  >
-                    <p class="text-md text-gray-800 py-2">
-                      <a
-                        id="phone-number"
-                        href="tel:+18887062564"
-                        onclick="trackGTG(event)"
-                        class="chat-button text-white font-bold bg-blue-500 rounded-full py-3 px-6 ttc-button phone-number"
-                        style="
-                          background: #1e8ff4 !important;
-                          display: block;
-                          text-align: center;
-                        "
-                      >
-                        <span style="font-size: 1.07rem" id="phone_retreaver">
-                          +1 (866) 498-2822</span
+                    <div class="form-container">
+                      <h2 class="question-title">
+                        How much total past due credit card bills do you have?
+                      </h2>
+                      <div class="button-grid">
+                        <button
+                          class="btn btn-lg btn-primary-alt flow-btn"
+                          data-step="1"
+                          data-value="10"
                         >
-                      </a>
-                    </p>
-                  </div>
-                  <div
-                    id="msg18"
-                    class="bg-gray-200 p-3 rounded-lg shadow-xs mt-2 w-fit hidden"
-                  >
-                    <p class="text-md text-gray-800">
-                      Sorry, it seems like you don't qualify for this offer
-                    </p>
-                  </div>
-                  <div
-                    id="msg19"
-                    class="bg-gray-200 p-3 rounded-lg shadow-xs mt-2 hidden"
-                    style="
-                      overflow: hidden;
-                      overflow-x: hidden;
-                      overflow-y: hidden;
-                    "
-                  >
-                    <div
-                      id="claim-now-container"
-                      style="
-                        overflow: hidden;
-                        overflow-x: hidden;
-                        overflow-y: hidden;
-                      "
-                    >
-                      <iframe
-                        id="claim-now-iframe"
-                        src=""
-                        scrolling="no"
-                        style="
-                          width: 100%;
-                          height: 80px;
-                          border: none;
-                          display: block;
-                          overflow: hidden;
-                          overflow-x: hidden;
-                          overflow-y: hidden;
-                        "
-                      ></iframe>
+                          Under $10,000
+                        </button>
+                        <button
+                          class="btn btn-lg btn-primary-alt flow-btn"
+                          data-step="1"
+                          data-value="15"
+                        >
+                          $10,000 - $15,000
+                        </button>
+                        <button
+                          class="btn btn-lg btn-primary-alt flow-btn"
+                          data-step="1"
+                          data-value="20"
+                        >
+                          $15,001 - $20,000
+                        </button>
+                        <button
+                          class="btn btn-lg btn-primary-alt flow-btn"
+                          data-step="1"
+                          data-value="25"
+                        >
+                          Over $20,000
+                        </button>
+                      </div>
                     </div>
-                  </div>
-                  <div
-                    id="msg19-contact"
-                    class="bg-gray-200 p-3 rounded-lg shadow-xs mt-2 hidden"
-                    style="
-                      overflow: hidden;
-                      overflow-x: hidden;
-                      overflow-y: hidden;
-                    "
-                  >
-                    <p class="text-md text-gray-800 py-2">
-                      <a
-                        id="claim-now-contact-button"
-                        href="/contact"
-                        onclick="fbq('track', 'Lead')"
-                        class="chat-button text-white font-bold bg-blue-500 rounded-full py-3 px-6 ttc-button"
-                        style="
-                          background: #1e8ff4 !important;
-                          display: block;
-                          text-align: center;
-                        "
+                  </section>
+
+                  <section id="stage-qualified" class="ux-stage" role="region">
+                    <div class="form-container">
+                      <h2 class="question-title">
+                        Are you currently enrolled in a debt relief program?
+                      </h2>
+                      <div class="button-grid">
+                        <button
+                          class="btn btn-lg btn-primary-alt flow-btn"
+                          data-step="2"
+                          data-value="no"
+                        >
+                          No
+                        </button>
+                        <button
+                          class="btn btn-lg btn-primary-alt flow-btn"
+                          data-step="2"
+                          data-value="yes"
+                        >
+                          Yes
+                        </button>
+                      </div>
+                    </div>
+                  </section>
+
+                  <section id="stage-employed" class="ux-stage" role="region">
+                    <div class="form-container">
+                      <h2 class="question-title">
+                        Are you currently employed?
+                      </h2>
+                      <div class="button-grid">
+                        <button
+                          class="btn btn-lg btn-primary-alt flow-btn"
+                          data-step="3"
+                          data-value="yes"
+                        >
+                          Yes
+                        </button>
+                        <button
+                          class="btn btn-lg btn-primary-alt flow-btn"
+                          data-step="3"
+                          data-value="no"
+                        >
+                          No
+                        </button>
+                      </div>
+                    </div>
+                  </section>
+
+                  <section id="stage-result" class="ux-stage" role="region">
+                    <div id="qualified-section" class="qualified-section">
+                      <p
+                        class="mb-3"
+                        style="font-size: 1.25rem; font-weight: bold"
                       >
-                        <span style="font-size: 1.07rem">CLAIM NOW</span>
-                      </a>
-                    </p>
-                  </div>
-                </div>
-              </div>
-              <!-- Disconnect message -->
-              <div id="disconnected" class="pt-2 hidden">
-                <div class="relative flex py-5 items-center">
-                  <div class="flex-grow border-t border-gray-200"></div>
-                  <span class="flex-shrink mx-4 text-gray-300 text-xs"
-                    >Chat Closed</span
-                  >
-                  <div class="flex-grow border-t border-gray-200"></div>
-                </div>
+                        <span class="qualified-title"
+                          >Great News, You May Be Eligible!</span
+                        >
+                        Speak with a licensed relief agent to get enrolled!
+                      </p>
+                      <p class="text-center">
+                        <a
+                          id="phone-number"
+                          href="tel:+18887062564"
+                          onclick="trackGTG(event)"
+                          class="cta-dial"
+                        >
+                          <span id="phone_retreaver">+1 (866) 498-2822</span>
+                        </a>
+                      </p>
+                      <p class="last-chance-text">
+                        Last chance to get your spot, Call Now!
+                      </p>
+                    </div>
+                  </section>
+                </main>
               </div>
             </div>
           </div>
@@ -829,56 +594,206 @@
     </main>
 
     <!-- Disqualification Modal (unclosable) -->
-    <div id="disqualify-modal" style="display:none;position:fixed;inset:0;z-index:9999;align-items:center;justify-content:center;background:rgba(0,0,0,0.6);">
-      <div style="background:#fff;border-radius:12px;padding:40px 32px;max-width:360px;width:90%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.3);">
-        <div style="font-size:48px;margin-bottom:16px;">&#9888;</div>
-        <h2 style="font-size:22px;font-weight:700;color:#1f2937;margin:0 0 12px;">Sorry You Do Not Qualify</h2>
+    <div
+      id="disqualify-modal"
+      style="
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        align-items: center;
+        justify-content: center;
+        background: rgba(0, 0, 0, 0.6);
+      "
+    >
+      <div
+        style="
+          background: #fff;
+          border-radius: 12px;
+          padding: 40px 32px;
+          max-width: 360px;
+          width: 90%;
+          text-align: center;
+          box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        "
+      >
+        <div style="font-size: 48px; margin-bottom: 16px">&#9888;</div>
+        <h2
+          style="
+            font-size: 22px;
+            font-weight: 700;
+            color: #1f2937;
+            margin: 0 0 12px;
+          "
+        >
+          Sorry You Do Not Qualify
+        </h2>
       </div>
     </div>
 
-    <footer class="bg-gray-100 border-t border-t-1 border-t-gray-200 mt-8">
-      <div
-        class="mx-auto max-w-7xl overflow-hidden px-6 py-8 lg:px-8 text-sm sm:text-md leading-5 sm:leading-6 text-gray-500"
-      >
-        <p style="text-align: center">
-          This site is not a part of the Google website or Google LLC.
-          Additionally, this site is NOT endorsed by Google in any way. ‘Google’
-          is a trademark of Google LLC.
-        </p>
-        <p style="text-align: center; margin-top: 15px">
-          Affiliate Disclosure: This website operates as an affiliate marketing
-          platform. We may receive financial compensation, commissions, or
-          referral fees from the companies, service providers, or networks
-          featured on this site when you click on links, submit your
-          information, or purchase products. This compensation helps support our
-          website operations and allows us to provide information at no cost to
-          you, but it may influence how and where products or links are
-          displayed.
-        </p>
-        <div
-          class="mx-auto max-w-7xl overflow-hidden px-6 lg:px-8 text-sm sm:text-md leading-5 sm:leading-6 text-gray-500"
-          style="
-            display: flex;
-            justify-content: space-evenly;
-            align-items: center;
-            padding: 15px;
-          "
-        >
-          <p>@2026. All rights Reserved.</p>
-          <p class="text-center text-blue-400">
-            <span>
-              <a href="/privacy" target="_blank">Privacy Policy</a> |
-              <a href="/terms" target="_blank">Terms &amp; Conditions</a> |
-              <a href="/contact" target="_blank">Contact Us</a>
-            </span>
-          </p>
+    <div class="footer bg-[#083f67] py-10 lg:py-20 relative">
+      <div class="max-w-7xl mx-auto px-4">
+        <div class="lg:flex gap-10">
+          <div class="text-center flex-1">
+            <a
+              class="flex items-center space-x-3 rtl:space-x-reverse justify-center pb-4"
+            >
+              <img src="./images/new-logo.png" class="h-10 w-auto" alt="Logo" />
+              <span
+                id="footer-company-name-mobile"
+                class="text-sm md:text-xl lg:text-2xl font-bold text-white"
+              ></span>
+            </a>
+            <p
+              class="text-sm sm:text-base leading-normal text-white mb-6 text-center"
+            >
+              <span id="footer-company" class="font-bold"></span>
+              aims to provide accurate, up-to-date information, but details may
+              differ from those offered by financial institutions or service
+              providers. All products and services are presented "as is" without
+              warranty. Please review each institution's Terms and Conditions
+              before applying.
+              <span id="footer-disclaimer-company"></span>
+              is an independent, advertiser-supported site and may receive
+              compensation from featured partners. Some offers may not be
+              available in all states.
+            </p>
+            <div>
+              <ul class="flex flex-wrap justify-center gap-6">
+                <li>
+                  <a
+                    href="./terms.php"
+                    class="text-sm sm:text-base text-white hover:scale-105 font-bold transition-all duration-300"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Terms of Use</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="./privacy.php"
+                    class="text-sm sm:text-base text-white hover:scale-105 font-bold transition-all duration-300"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Privacy Policy</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="./contact.php"
+                    class="text-sm sm:text-base text-white hover:scale-105 font-bold transition-all duration-300"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Contact Us</a
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
         </div>
       </div>
-    </footer>
+    </div>
 
     <!-- jQuery CDN -->
     <script src="./js/jquery-3.7.1.min.js"></script>
     <script src="./js/app.js?v=2"></script>
+    <script>
+      (function () {
+        var flowLocked = false;
+        var progressMap = { 1: 0, 2: 33, 3: 66, 4: 100 };
+
+        function setProgress(stepNumber) {
+          var percent = progressMap[stepNumber] || 0;
+          var fill = document.getElementById("bar");
+          var text = document.getElementById("progressLabel");
+          if (fill) fill.style.width = percent + "%";
+          if (text) text.textContent = percent + "% Complete";
+        }
+
+        function setStep(stepNumber) {
+          var formTitle = document.getElementById("form-title");
+          if (formTitle) {
+            formTitle.textContent =
+              stepNumber === 4
+                ? "Congratulations You Qualify For Relief!"
+                : "Attention: 2026 Debt Relief Program Is Eliminating Credit Card Debt For Americans!";
+          }
+          [
+            "stage-debt",
+            "stage-qualified",
+            "stage-employed",
+            "stage-result",
+          ].forEach(function (id) {
+            var node = document.getElementById(id);
+            if (node) node.classList.remove("is-visible");
+          });
+          var targetId =
+            stepNumber === 1
+              ? "stage-debt"
+              : stepNumber === 2
+                ? "stage-qualified"
+                : stepNumber === 3
+                  ? "stage-employed"
+                  : "stage-result";
+          var target = document.getElementById(targetId);
+          if (target) target.classList.add("is-visible");
+          setProgress(stepNumber);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function updateQueryParam(key, value) {
+          var url = new URL(window.location.href);
+          url.searchParams.set(key, value);
+          history.replaceState({}, "", url.toString());
+        }
+
+        function showDisqualifyModal() {
+          flowLocked = true;
+          var modal = document.getElementById("disqualify-modal");
+          if (modal) modal.style.display = "flex";
+        }
+
+        document.addEventListener("click", function (event) {
+          var btn = event.target.closest("button.flow-btn");
+          if (!btn || flowLocked) return;
+
+          var step = btn.getAttribute("data-step");
+          var value = btn.getAttribute("data-value");
+
+          if (step === "1") {
+            updateQueryParam("debt", value);
+            setStep(2);
+            return;
+          }
+
+          if (step === "2") {
+            if (value === "yes") {
+              updateQueryParam("qualified", "no");
+              showDisqualifyModal();
+              return;
+            }
+            updateQueryParam("qualified", "yes");
+            setStep(3);
+            return;
+          }
+
+          if (step === "3") {
+            if (value === "no") {
+              updateQueryParam("employed", "no");
+              showDisqualifyModal();
+              return;
+            }
+            updateQueryParam("employed", "yes");
+            setStep(4);
+            if (typeof updatePhoneNumberReactive === "function") {
+              updatePhoneNumberReactive();
+            }
+          }
+        });
+
+        setStep(1);
+      })();
+    </script>
 
     <script>
       // Backup: Update phone number when DOM is ready (if early fetch hasn't completed)
@@ -914,10 +829,16 @@
         let domainName = window.location.hostname;
         domainName = domainName.replace(/^www\./, "");
         domainName = domainName.toUpperCase();
-        const domainElement = document.getElementById("domain-name");
-        if (domainElement) {
-          domainElement.textContent = domainName;
-        }
+        var ids = [
+          "company-name",
+          "footer-company",
+          "footer-disclaimer-company",
+          "footer-company-name-mobile",
+        ];
+        ids.forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) el.textContent = domainName;
+        });
       })();
     </script>
   </body>
