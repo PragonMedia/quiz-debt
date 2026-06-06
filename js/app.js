@@ -208,10 +208,10 @@ const loadRingba = () => {
   });
 };
 
-// Function to add tags - with debt, qualified, employed, and gtg
+// Function to add tags - with amount, qualified, employed, and gtg
 function addRingbaTags() {
   var params = new URL(window.location.href).searchParams;
-  let debtValue = params.get("debt") || "unknown";
+  let amountValue = params.get("amount") || "unknown";
   let qualifiedValue = params.get("qualified") || "unknown";
   let employedValue = params.get("employed") || "unknown";
 
@@ -224,7 +224,7 @@ function addRingbaTags() {
   // Push individual tags as separate objects
   window._rgba_tags.push({ type: "RT" });
   window._rgba_tags.push({ track_attempted: "yes" });
-  window._rgba_tags.push({ debt: debtValue });
+  window._rgba_tags.push({ amount: amountValue });
   window._rgba_tags.push({ qualified: qualifiedValue });
   window._rgba_tags.push({ employed: employedValue });
 
@@ -236,7 +236,7 @@ function addRingbaTags() {
   console.log("Sending initial tags to Ringba:", {
     type: "RT",
     track_attempted: "yes",
-    debt: debtValue,
+    amount: amountValue,
     qualified: qualifiedValue,
     employed: employedValue,
     gtg: gtgValue,
@@ -246,7 +246,7 @@ function addRingbaTags() {
     if (window.testData && window.testData.rtkcid !== undefined) {
       // Push click-related tags
       window._rgba_tags.push({ clickid: window.testData.rtkcid });
-      window._rgba_tags.push({ debt: debtValue });
+      window._rgba_tags.push({ amount: amountValue });
       window._rgba_tags.push({ qualified: qualifiedValue });
       window._rgba_tags.push({ employed: employedValue });
 
@@ -257,7 +257,7 @@ function addRingbaTags() {
 
       console.log("Sending click tags to Ringba:", {
         clickid: window.testData.rtkcid,
-        debt: debtValue,
+        amount: amountValue,
         qualified: qualifiedValue,
         employed: employedValue,
         gtg: gtgValue,
@@ -366,19 +366,19 @@ $("button.chat-button").on("click", function () {
 
     if (buttonValue == "below 65") {
       $("#msg_under_q2").removeClass("hidden");
-      newUrl.searchParams.set("debt", "10");
+      newUrl.searchParams.set("amount", "10");
       is_below = true;
     } else if (buttonValue == "65 - 70") {
       $("#msg_over_q2").removeClass("hidden");
-      newUrl.searchParams.set("debt", "15");
+      newUrl.searchParams.set("amount", "15");
       is_between = true;
     } else if (buttonValue == "71 - 75") {
       $("#msg_over71_q2").removeClass("hidden");
-      newUrl.searchParams.set("debt", "20");
+      newUrl.searchParams.set("amount", "20");
       is_71plus = true;
     } else if (buttonValue == "76 and older") {
       $("#msg_76older_q2").removeClass("hidden");
-      newUrl.searchParams.set("debt", "25");
+      newUrl.searchParams.set("amount", "25");
       is_71plus = true;
     }
 
