@@ -506,54 +506,6 @@
                     </div>
                   </section>
 
-                  <section id="stage-qualified" class="ux-stage" role="region">
-                    <div class="form-container">
-                      <h2 class="question-title">
-                        Are you currently enrolled in a debt relief program?
-                      </h2>
-                      <div class="button-grid">
-                        <button
-                          class="btn btn-lg btn-primary-alt flow-btn"
-                          data-step="2"
-                          data-value="no"
-                        >
-                          No
-                        </button>
-                        <button
-                          class="btn btn-lg btn-primary-alt flow-btn"
-                          data-step="2"
-                          data-value="yes"
-                        >
-                          Yes
-                        </button>
-                      </div>
-                    </div>
-                  </section>
-
-                  <section id="stage-employed" class="ux-stage" role="region">
-                    <div class="form-container">
-                      <h2 class="question-title">
-                        Are you currently employed?
-                      </h2>
-                      <div class="button-grid">
-                        <button
-                          class="btn btn-lg btn-primary-alt flow-btn"
-                          data-step="3"
-                          data-value="yes"
-                        >
-                          Yes
-                        </button>
-                        <button
-                          class="btn btn-lg btn-primary-alt flow-btn"
-                          data-step="3"
-                          data-value="no"
-                        >
-                          No
-                        </button>
-                      </div>
-                    </div>
-                  </section>
-
                   <section id="stage-result" class="ux-stage" role="region">
                     <div id="qualified-section" class="qualified-section">
                       <p
@@ -699,7 +651,7 @@
     <script>
       (function () {
         var flowLocked = false;
-        var progressMap = { 1: 0, 2: 33, 3: 66, 4: 100 };
+        var progressMap = { 1: 0, 2: 100 };
 
         function setProgress(stepNumber) {
           var percent = progressMap[stepNumber] || 0;
@@ -713,36 +665,29 @@
           var formTitle = document.getElementById("form-title");
           if (formTitle) {
             formTitle.textContent =
-              stepNumber === 4
+              stepNumber === 2
                 ? "Congratulations You Qualify For Debt Relief!"
                 : "Attention: 2026 Debt Relief Program Is Eliminating Credit Card Debt For Americans!";
           }
-          [
-            "stage-debt",
-            "stage-qualified",
-            "stage-employed",
-            "stage-result",
-          ].forEach(function (id) {
+          ["stage-debt", "stage-result"].forEach(function (id) {
             var node = document.getElementById(id);
             if (node) node.classList.remove("is-visible");
           });
-          var targetId =
-            stepNumber === 1
-              ? "stage-debt"
-              : stepNumber === 2
-                ? "stage-qualified"
-                : stepNumber === 3
-                  ? "stage-employed"
-                  : "stage-result";
+          var targetId = stepNumber === 1 ? "stage-debt" : "stage-result";
           var target = document.getElementById(targetId);
           if (target) target.classList.add("is-visible");
           setProgress(stepNumber);
           window.scrollTo({ top: 0, behavior: "smooth" });
         }
 
-        function updateQueryParam(key, value) {
+        function updateQueryParams(params) {
           var url = new URL(window.location.href);
-          url.searchParams.set(key, value);
+          if (typeof preserveUrlParams === "function") {
+            url = preserveUrlParams(url);
+          }
+          Object.keys(params).forEach(function (key) {
+            url.searchParams.set(key, params[key]);
+          });
           history.replaceState({}, "", url.toString());
         }
 
@@ -760,30 +705,17 @@
           var value = btn.getAttribute("data-value");
 
           if (step === "1") {
-            updateQueryParam("amount", value);
+            if (value === "10") {
+              updateQueryParams({ amount: value });
+              showDisqualifyModal();
+              return;
+            }
+            updateQueryParams({
+              amount: value,
+              qualified: "yes",
+              employed: "yes",
+            });
             setStep(2);
-            return;
-          }
-
-          if (step === "2") {
-            if (value === "yes") {
-              updateQueryParam("qualified", "no");
-              showDisqualifyModal();
-              return;
-            }
-            updateQueryParam("qualified", "yes");
-            setStep(3);
-            return;
-          }
-
-          if (step === "3") {
-            if (value === "no") {
-              updateQueryParam("employed", "no");
-              showDisqualifyModal();
-              return;
-            }
-            updateQueryParam("employed", "yes");
-            setStep(4);
             if (typeof updatePhoneNumberReactive === "function") {
               updatePhoneNumberReactive();
             }
